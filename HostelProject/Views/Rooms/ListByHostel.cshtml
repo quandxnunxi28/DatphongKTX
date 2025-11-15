@@ -1,0 +1,48 @@
+﻿@model IEnumerable<BusinessObject.Room>
+
+@{
+    ViewData["Title"] = "Danh sách phòng";
+}
+
+<h2>Danh sách phòng trong KTX @ViewBag.HostelId</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID phòng</th>
+            <th>Tên phòng</th>
+            <th>Sức chứa</th>
+            <th>Số lượng hiện tại</th>
+            <th>Trạng thái</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var room in Model)
+        {
+            <tr>
+                <td>@room.RoomId</td>
+                <td>@room.RoomNumber</td>
+                <td>@room.Capacity</td>
+                <td>@room.Occupied</td>
+                <td>@room.Status</td>
+                <td>
+                    @if (room.Occupied < room.Capacity)
+                    {
+                        <a asp-controller="Rooms"
+                           asp-action="Book"
+                           asp-route-roomId="@room.RoomId"
+                           class="btn btn-success btn-sm">
+                            Đặt phòng
+                        </a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Hostels" asp-action="Details" asp-route-id="@ViewBag.HostelId"
+   class="btn btn-secondary">
+    Quay lại chi tiết KTX
+</a>

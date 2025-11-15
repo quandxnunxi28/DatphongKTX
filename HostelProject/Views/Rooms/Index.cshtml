@@ -1,0 +1,72 @@
+﻿@model IEnumerable<BusinessObject.Room>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.RoomNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Capacity)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Occupied)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Type)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Hostel)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+                <td>
+                    <a asp-controller="Rooms" asp-action="RoomUsers" asp-route-roomId="@item.RoomId">
+                        @Html.DisplayFor(modelItem => item.RoomNumber)
+                    </a>
+                </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Capacity)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Occupied)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Type)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Hostel.HostelId)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.RoomId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.RoomId">Details</a> |
+                
+                    <form asp-action="Lock" asp-route-id="@item.RoomId" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-link text-danger btn-delete p-0 m-0" style="text-decoration:none;">
+                            @(item.Status == "Available" ? "Lock Room" : "UnLock Room")
+                        </button>
+                    </form>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

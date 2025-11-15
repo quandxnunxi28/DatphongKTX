@@ -1,0 +1,75 @@
+﻿@model IEnumerable<BusinessObject.Allotment>
+
+<h2>Students in Room @ViewBag.RoomNumber</h2>
+
+<!-- NÚT THÊM SINH VIÊN -->
+<p>
+    <a asp-controller="Allotments"
+       asp-action="Create"
+       asp-route-roomId="@ViewBag.RoomId"
+       class="btn btn-success">
+        Add Student
+    </a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Gender</th>
+            <th>Dob</th>
+            <th>Address</th>
+            <th>Status</th>
+            
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var allot in Model)
+        {
+            <tr>
+                <td>@allot.User?.Name</td>
+                <td>@allot.User?.Email</td>
+                <td>@allot.User?.Phone</td>
+                <td>@allot.User?.Gender</td>
+                <td>@allot.User?.Dob</td>
+                <td>@allot.User?.Address</td>
+                <td>@allot.User?.Status</td>
+                
+                <td>
+                    <!-- Edit -->
+                    <a asp-controller="Allotments"
+                       asp-action="EditUser"
+                       asp-route-id="@allot.AllotmentId"
+                       class="btn btn-sm btn-primary">
+                        Edit
+                    </a>
+
+                    <!-- Delete -->
+                    <form 
+                          asp-action="DeleteUser"
+                          asp-route-id="@allot.User?.UserId"
+                          asp-route-roomId="@ViewBag.RoomId"
+                          method="post"
+                          style="display:inline;">
+                        <button type="submit" class="btn btn-sm btn-danger"
+                            onclick="return confirm('Bạn có chắc muốn xóa sinh viên này khỏi phòng không?');">
+                            Delete
+                        </button>
+                    </form>
+
+                    <form asp-action="LockUser"
+                          asp-route-id="@allot.User?.UserId"
+                          asp-route-roomId="@ViewBag.RoomId"
+                          method="post"
+                          style="display:inline;">
+                        <button type="submit" class="btn btn-link text-danger p-0 m-0">
+                            @(@allot.User?.Status == "Active" ? "Lock user" : "UnLock user")
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

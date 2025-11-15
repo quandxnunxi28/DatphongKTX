@@ -1,0 +1,27 @@
+﻿@model BusinessObject.Hostel
+
+@{
+    ViewData["Title"] = "Thông tin ký túc xá";
+}
+
+<h2>Thông tin chi tiết ký túc xá</h2>
+
+<div class="card mt-3">
+    <div class="card-body">
+
+        <h4>@Model.Name</h4>
+
+        <p><strong>Vị trí:</strong> @Model.Location</p>
+        <p><strong>Tổng số phòng:</strong> @Model.TotalRooms</p>
+        <p><strong>Trạng thái:</strong> @Model.Status</p>
+        <p><strong>Loại:</strong> @Model.Type</p>
+
+        <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+        <a asp-controller="Rooms"
+           asp-action="ListByHostel"
+           asp-route-hostelId="@Model.HostelId"
+           class="btn btn-primary">
+            Xem danh sách phòng
+        </a>
+    </div>
+</div>

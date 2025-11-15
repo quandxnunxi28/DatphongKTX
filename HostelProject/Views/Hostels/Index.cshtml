@@ -1,0 +1,41 @@
+﻿@model IEnumerable<BusinessObject.Hostel>
+
+@{
+    ViewData["Title"] = "Danh sách ký túc xá";
+}
+
+<h2 class="mt-3 mb-3">Danh sách ký túc xá</h2>
+
+<table class="table table-bordered table-striped">
+    <thead class="thead-dark">
+        <tr>
+            <th>ID</th>
+            <th>Tên KTX</th>
+            <th>Vị trí</th>
+            <th>Tổng phòng</th>
+            <th>Trạng thái</th>
+            <th>Loại</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.HostelId</td>
+                <td>@item.Name</td>
+                <td>@item.Location</td>
+                <td>@item.TotalRooms</td>
+                <td>@item.Status</td>
+                <td>@item.Type</td>
+
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.HostelId" class="btn btn-primary btn-sm">
+                        Xem chi tiết
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
